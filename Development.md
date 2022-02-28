@@ -1,6 +1,4 @@
-### Installation
-
-To install Duffy:
+To install/develop Duffy:
 
 1. Clone the repository and navigate into the project directory.
    ```
