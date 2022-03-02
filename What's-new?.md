@@ -10,3 +10,6 @@
 - The backend-agnostic approach of the API makes the project pluggable and paves way for the usage of EC2 resources with a possible future integration with the AWS API.
 - The newly introduced task worker unifies the operations for provisioning, fetching and returning nodes in a single unit, backed by a Redis queue mediated by Celery.
 - The project can now be easily managed as a service with the use of the included Systemd scripts and the CLI can interact with an existing running service easily.
+- The project makes use of a convenient yet powerful CLI flag based and YAML based configuration that admins can derive theirs from by using the included example.
+- The logging system added in the project is appropriately verbose and specifically descriptive to mark important events and can be configured to exhibit different levels.
+- The security scheme marks a departure from a simple API key based authentication to a more secure and standardized username/password-based simple HTTP authentication. 
