@@ -7,7 +7,7 @@ duffy --help
 The rewritten version of Duffy includes a lot of functionality under one umbrella, making it convenient for the maintainers to operate upon the following things from a single command.
 
 1. [Configuring the variables](https://github.com/CentOS/duffy/wiki/Usage#the-config-command)
-2. [Migrating the database](https://github.com/CentOS/duffy/wiki/Usage#the-config-command)
+2. [Migrating the database](https://github.com/CentOS/duffy/wiki/Usage#the-migration-command)
 3. [Serving the primary web application](https://github.com/CentOS/duffy/wiki/Usage#the-serve-command)
 4. [Serving the legacy web application](https://github.com/CentOS/duffy/wiki/Usage#the-serve-legacy-command)
 5. [Setting up the database](https://github.com/CentOS/duffy/wiki/Usage#the-setup-db-command)
