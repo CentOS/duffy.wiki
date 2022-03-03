@@ -25,8 +25,13 @@ To install/develop Duffy:
      ```
 
 3. Install using Poetry
+   The following command would install all the dependencies for the project including the ones required for the development and testing of the project.
    ```
    poetry install
+   ```
+   Execute the following command if you wish to installing only the dependencies which are required to run the project but not those required for its development and testing.
+   ```
+   poetry install --no-dev
    ```
 
 4. Add changes and then test those by running Tox
