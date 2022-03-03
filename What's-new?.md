@@ -2,7 +2,7 @@
 2. The project has been structured to facilitate simpler installation for both consumers and maintainers, with possible easy distribution as a PyPI package and an RPM package.
 3. Our test suite ensures that the codebase conforms to the relevant code quality standards and style guidelines, and all of the code is covered in tests.
 4. The entire codebase of the project complies with the relevant code quality standards and the included integration and unit tests help attain a 100% code coverage.
-5. The introduction of inbuilt CLI tools for setting up the service, managing database operations, performing migrations etc makes it convenient for the developers/maintainers.
+5. This version of Duffy introduces CLI tools to set up the database structure as well as create and perform database migrations (for potential future upgrades).
 6. The project is now capable of provisioning both baremetal nodes as well as virtual machine nodes using a pool-based allocation, agnostic of the specifications of the nodes.
 7. The rewritten API path operations are now more semantic in CRUD operations, more verbose with varied status responses and are documented according to the OpenAPI standards.
 8. The included metaclient bridges the compatibility for existing users of Duffy to migrate to a limited release of the newer version without much changes to the automation scripts.
