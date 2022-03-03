@@ -6,12 +6,12 @@ duffy --help
 
 The rewritten version of Duffy includes a lot of functionality under one umbrella, making it convenient for the maintainers to operate upon the following things from a single command.
 
-1. [Configuring the variables](https://github.com/CentOS/duffy/wiki/Usage#cli-usage-for-the-config-command)
-2. [Migrating the database](https://github.com/CentOS/duffy/wiki/Usage#cli-usage-for-the-config-command)
-3. [Serving the primary web application](https://github.com/CentOS/duffy/wiki/Usage#cli-usage-for-the-serve-command)
-4. [Serving the legacy web application](https://github.com/CentOS/duffy/wiki/Usage#cli-usage-for-the-serve-legacy-command)
-5. [Setting up the database](https://github.com/CentOS/duffy/wiki/Usage#cli-usage-for-the-setup-db-command)
-6. [Interact with a running instance](https://github.com/CentOS/duffy/wiki/Usage#cli-usage-for-the-shell-command)
+1. [Configuring the variables](https://github.com/CentOS/duffy/wiki/Usage#the-config-command)
+2. [Migrating the database](https://github.com/CentOS/duffy/wiki/Usage#the-config-command)
+3. [Serving the primary web application](https://github.com/CentOS/duffy/wiki/Usage#the-serve-command)
+4. [Serving the legacy web application](https://github.com/CentOS/duffy/wiki/Usage#the-serve-legacy-command)
+5. [Setting up the database](https://github.com/CentOS/duffy/wiki/Usage#the-setup-db-command)
+6. [Interact with a running instance](https://github.com/CentOS/duffy/wiki/Usage#the-shell-command)
 7. Starting a backend processor 
 
 ```
@@ -35,7 +35,7 @@ Commands:
 
 We will go in detail about each of the aforementioned functionalities in the sections below.
 
-## CLI usage for the `config` command
+### The `config` command
 
 ```
 duffy config --help
@@ -56,7 +56,7 @@ Commands:
   dump   Dump merged configuration.
 ```
 
-## CLI usage for the `migration` command
+### The `migration` command
 
 ```
 duffy migration --help
@@ -79,7 +79,7 @@ Commands:
   upgrade
 ```
 
-## CLI usage for the `serve` command
+### The `serve` command
 
 ```
 duffy serve --help
@@ -106,7 +106,7 @@ Options:
   --help                          Show this message and exit.
 ```
 
-## CLI usage for the `serve-legacy` command
+### The `serve-legacy` command
 
 ```
 duffy serve-legacy --help
@@ -139,7 +139,7 @@ Options:
   --help                          Show this message and exit.
 ```
 
-## CLI usage for the `setup-db` command
+### The `setup-db` command
 
 ```
 duffy setup-db --help
@@ -157,7 +157,7 @@ Options:
   --help                        Show this message and exit.
 ```
 
-## CLI usage for the `shell` command
+### The `shell` command
 
 ```
 duffy shell --help
