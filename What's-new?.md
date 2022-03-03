@@ -4,7 +4,7 @@
 4. The included integration and unit tests correctness of various parts of the project including CLI, API, database, backend etc. and covers 100% of the codebase.
 5. The entire codebase of the project complies with the relevant code quality standards and the included integration and unit tests help attain a 100% code coverage.
 6. The project has been rewritten in an asynchronous programming paradigm which makes the tasks involving handling requests, database operations and provisioning efficient.
-7. The introduction of inbuilt CLI tools for setting up the service, managing database operations, performing migrations etc makes it convenient for the admins/maintainers.
+7. The introduction of inbuilt CLI tools for setting up the service, managing database operations, performing migrations etc makes it convenient for the developers/maintainers.
 8. The project is now capable of provisioning both baremetal nodes as well as virtual machine nodes using a pool-based allocation, agnostic of the specifications of the nodes.
 9. The rewritten API path operations are now more semantic in CRUD operations, more verbose with varied status responses and are documented according to the OpenAPI standards.
 10. The included metaclient bridges the compatibility for existing users of Duffy to migrate to a limited release of the newer version without much changes to the automation scripts.
