@@ -24,6 +24,8 @@ This section has all the configuration settings for the `duffy` metaclient appli
 
 # `tasks` section
 
+This section has all the configuration settings required for the `duffy` worker backend.
+
 ## Key/value pairs
 1. `celery` - Configure the Celery backend.
    1. `broker_url` - Set the address to a reachable Redis store.
@@ -37,6 +39,27 @@ This section has all the configuration settings for the `duffy` metaclient appli
    1. `expire-sessions` - Configure checking for provisioned nodes reaching expiry.
       1. `interval` - Set the interval in seconds for the period.
 
+# `database` section
 
+This section has all the configuration settings required for the `duffy` database.
 
-x. `logging` - Set the global logging configuration for the parts of the `duffy` application.
+## Key/value pairs
+1. `sqlalchemy` - Configure SQLAlchemy settings.
+   1. `sync_url` - Set the reachable database location for synchronous database operations.
+   2. `async_url` - Set the reachable database location for asynchronous database operations.
+
+# `misc` section
+
+This section has all the configuration settings required for the session allowed time.
+
+## Key/value pairs
+1. `session-lifetime` - Set the allowed time for a normal session.
+2. `session-lifetime-max` - Set the allowed time for an extended session.
+
+# `nodepools` section
+
+This section has all the configuration settings required for describing node pools.
+
+## Key/value pairs
+1. `abstract` - Set the Ansible paths and settings for physical and virtual nodes.
+2. `concrete` - Set the settings for physical and virtual nodes by extending configs.
