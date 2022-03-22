@@ -1,3 +1,5 @@
+An example configuration can be found here - https://github.com/CentOS/duffy/blob/dev/etc/duffy-example-config.yaml
+
 # `app` section
 
 This section has all the configuration settings for the `duffy` application.
