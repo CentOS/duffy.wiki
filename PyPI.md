@@ -22,10 +22,10 @@ Installing the PyPI package is greatly recommended as it allows you to convenien
 
 As of now, the PyPI package has the following four maintainers.
 
-1. [Akashdeep Dhar](https://pypi.org/user/t0xic0der/)
-2. [Nils Philippsen](https://pypi.org/user/nilsph/)
-3. [Vipul Siddharth](https://pypi.org/user/siddharthvipul/)
-4. [Fabian Arrotin](https://pypi.org/user/arrfab/)
+- [Akashdeep Dhar](https://pypi.org/user/t0xic0der/)
+- [Fabian Arrotin](https://pypi.org/user/arrfab/)
+- [Nils Philippsen](https://pypi.org/user/nilsph/)
+- [Vipul Siddharth](https://pypi.org/user/siddharthvipul/)
 
 The aforesaid maintainers can publish new versions of the project by first, creating a tag of a distinct version number following the semantic versioning scheme and then, using the following command to build and publish packages in succession. Please make sure that you are at the root directory of the project where the `pyproject.toml` and that the project configuration is valid.
 
