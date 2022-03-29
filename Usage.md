@@ -37,6 +37,8 @@ We will go in detail about each of the aforementioned functionalities in the sec
 
 ### The `config` command
 
+To understand how the config command makes use of a YAML-based configuration, please refer to [the configuration documentation](https://github.com/CentOS/duffy/wiki/Configuration).
+
 ```
 duffy config --help
 ```
