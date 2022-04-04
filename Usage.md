@@ -1,18 +1,18 @@
-## CLI usage overview
+# CLI usage overview
 
 ```
-duffy --help
+$ duffy --help
 ```
 
-The rewritten version of Duffy includes a lot of functionality under one umbrella, making it convenient for the maintainers to operate upon the following things from a single command.
+The rewritten version of Duffy provides a lot of functionality conveniently accessible from one command line application:
 
-1. [Configuring the variables](https://github.com/CentOS/duffy/wiki/Usage#the-config-command)
-2. [Migrating the database](https://github.com/CentOS/duffy/wiki/Usage#the-migration-command)
-3. [Serving the primary web application](https://github.com/CentOS/duffy/wiki/Usage#the-serve-command)
-4. [Serving the legacy web application](https://github.com/CentOS/duffy/wiki/Usage#the-serve-legacy-command)
-5. [Setting up the database](https://github.com/CentOS/duffy/wiki/Usage#the-setup-db-command)
-6. [Interact with a running instance](https://github.com/CentOS/duffy/wiki/Usage#the-shell-command)
-7. Starting a backend processor 
+1. [Serve the primary web application](#the-serve-command)
+1. [Serve the legacy web application](#the-serve-legacy-command)
+1. [Run Celery workers to process backend tasks](#the-worker-command)
+1. [Configuration](#the-config-command)
+1. [Set up the database initially](#the-setup-db-command)
+1. [Migrate the database schema](#the-migration-command)
+1. [Python debugging shell](#the-shell-command)
 
 ```
 Usage: duffy [OPTIONS] COMMAND [ARGS]...
@@ -33,58 +33,12 @@ Commands:
   worker        Start a Celery worker to process backend tasks.
 ```
 
-We will go in detail about each of the aforementioned functionalities in the sections below.
+The following sections describe the individual sub-commands of `duffy`.
 
-### The `config` command
-
-To understand how the config command makes use of a YAML-based configuration, please refer to [the configuration documentation](https://github.com/CentOS/duffy/wiki/Configuration).
+## The `serve` command
 
 ```
-duffy config --help
-```
-
-Duffy is written to be flexible enough to allow for smaller configurations (like setting log levels for an operation, selecting port number for publishing etc.) to be quickly appended to the command as options as well as for bigger configurations (like setting up the worker environment, pointing to Ansible Playbook locations etc.) to be descriptively specified in a YAML-based configuration file. The subcommands included in the CLI allows for verifying the correctness of and, dumping merged configurations of the latter kind.
-
-```
-Usage: duffy config [OPTIONS] COMMAND [ARGS]...
-
-  Check and dump configuration.
-
-Options:
-  --help  Show this message and exit.
-
-Commands:
-  check  Validate configuration structure.
-  dump   Dump merged configuration.
-```
-
-### The `migration` command
-
-```
-duffy migration --help
-```
-
-With the use of SQLAlchemy, the interactions with the database are abstracted enough such that, Duffy becomes agnostic of the kind of database that it makes use of. It does allow for migrating schemas and managing changes with the use of the said command. The command requires URL of the database for both synchronous and asynchronous operations with it. As Duffy is agnostic of what database it makes use of, any kind of relational database can be used but we strongly recommend the use of Postgres.
-
-```
-Usage: duffy migration [OPTIONS] COMMAND [ARGS]...
-
-  Handle database migrations.
-
-Options:
-  --help  Show this message and exit.
-
-Commands:
-  create      Create a new migration.
-  db-version
-  downgrade
-  upgrade
-```
-
-### The `serve` command
-
-```
-duffy serve --help
+$ duffy serve --help
 ```
 
 The primary web server is the main interface with which clients can connect to Duffy and perform tasks like create a session, request baremetal or virtual nodes etc. The server can be started up using the aforementioned command by providing parameters like host address, port number, log level etc. These variables can either be passed as options appended to a command or be listed under the `app` section of the YAML-based configuration file. 
@@ -108,13 +62,13 @@ Options:
   --help                          Show this message and exit.
 ```
 
-### The `serve-legacy` command
+## The `serve-legacy` command
 
 ```
-duffy serve-legacy --help
+$ duffy serve-legacy --help
 ```
 
-The legacy web server is the secondary interface for existing clients of legacy Duffy that provides for a 1:1 compatibility with the older endpoints. Clients can connect here to do the same tasks that they could in the primary interface with minimal changes to the workflow. As like the primary interface, this command can be customized with the use of appended options or as variables under the `metaclient` section of the YAML-based configuration file.
+The legacy web server acts as an intermediate between users of the old Duffy API and the more feature-rich current version. Clients can can use the legacy protocol to connect to the endpoints they're used to. to do the same tasks that they could in the primary interface with minimal changes to the workflow. As like the primary interface, this command can be customized with the use of appended options or as variables under the `metaclient` section of the YAML-based configuration file.
 
 ```
 Usage: duffy serve-legacy [OPTIONS]
@@ -141,13 +95,60 @@ Options:
   --help                          Show this message and exit.
 ```
 
-### The `setup-db` command
+## The `config` command
+
+To understand how the config command makes use of a YAML-based configuration, please refer to [the configuration documentation](https://github.com/CentOS/duffy/wiki/Configuration).
 
 ```
-duffy setup-db --help
+$ duffy config --help
 ```
 
-According to the database of the maintainer's choice, Duffy can set up tables from the included database model. To facilitate for a development and testing environment, contributors can also populate the created database with test data - although the same database must not be used in a production environment. The command requires URL of the database for both synchronous and asynchronous operations with it. As Duffy is agnostic of what database it makes use of, any kind of relational database can be used but we strongly recommend the use of Postgres.
+Duffy allows spreading configuration over multiple configuration files and/or directories. This command lets you inspect and validate the resulting configuration structure.
+
+```
+Usage: duffy config [OPTIONS] COMMAND [ARGS]...
+
+  Check and dump configuration.
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  check  Validate configuration structure.
+  dump   Dump merged configuration.
+```
+
+## The `migration` command
+
+```
+$ duffy migration --help
+```
+
+This command encapsulates migrating between different versions of the Duffy database schema: creating of migration scripts/skeletons and applying them to upgrade/downgrade the database schema and contents.
+
+```
+Usage: duffy migration [OPTIONS] COMMAND [ARGS]...
+
+  Handle database migrations.
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  create      Create a new migration.
+  db-version
+  downgrade
+  upgrade
+```
+
+
+## The `setup-db` command
+
+```
+$ duffy setup-db --help
+```
+
+This command sets up the Duffy database schema, tables etc., in the configured database. For development and testing, it can optionally fill the database with example tenants and node objects. The example tenants use fixed (deterministic) API keys, so don't use them in production!
 
 ```
 Usage: duffy setup-db [OPTIONS]
@@ -159,13 +160,13 @@ Options:
   --help                        Show this message and exit.
 ```
 
-### The `shell` command
+## The `shell` command
 
 ```
-duffy shell --help
+$ duffy shell --help
 ```
 
-Performing management tasks on a currently running instance of Duffy is made possible with the inclusion of an interactive shell - that can be run on the same environment as the one where the application is deployed. The shell can be managed either by a Python interpreter or an IPython interpreter - with IPython providing additional enrichment to a normal REPL-based interface. Maintainers can use the shell to perform CRUD operations on the attached database with respect to sessions, tenants, nodes, projects etc.
+The Duffy shell is intended to give operators easy interactive access to the Python objects and logic driving Duffy. The scope of the shell contains the objects necessary to inspect and manipulate database model objects, e.g. the SQLAlchemy classes themselves, database sessions and related SQLalchemy functions. When available (e.g. by installing the `interactive` extra of Duffy), it will use the IPython shell which offers a better experience than the native Python shell, with tab-completion and the like.
 
 ```
 Usage: duffy shell [OPTIONS]
@@ -176,4 +177,91 @@ Options:
   -t, --shell-type [python|ipython]
                                   Type of interactive shell to use.
   --help                          Show this message and exit.
+```
+
+## The `worker` command
+
+```
+$ duffy worker --help
+```
+
+This command is a thin wrapper to run Celery task workers with the Duffy configuration applied. Detailed information about the command line arguments can be found in the respective [Celery documentation](https://docs.celeryq.dev/en/stable/userguide/workers.html#starting-the-worker).
+
+```
+Usage: duffy worker [OPTIONS]
+
+  Start worker instance.
+
+  Examples -------- $ celery --app=proj worker -l INFO $ celery -A proj worker
+  -l INFO -Q hipri,lopri $ celery -A proj worker --concurrency=4 $ celery -A
+  proj worker --concurrency=1000 -P eventlet $ celery worker --autoscale=10,0
+
+Worker Options:
+  -n, --hostname HOSTNAME         Set custom hostname (e.g., 'w1@%%h').
+                                  Expands: %%h (hostname), %%n (name) and %%d,
+                                  (domain).
+  -D, --detach                    Start worker as a background process.
+  -S, --statedb PATH              Path to the state database. The extension
+                                  '.db' may be appended to the filename.
+  -l, --loglevel [DEBUG|INFO|WARNING|ERROR|CRITICAL|FATAL]
+                                  Logging level.
+  -O [default|fair]               Apply optimization profile.
+  --prefetch-multiplier <prefetch multiplier>
+                                  Set custom prefetch multiplier value for
+                                  this worker instance.
+
+Pool Options:
+  -c, --concurrency <concurrency>
+                                  Number of child processes processing the
+                                  queue.  The default is the number of CPUs
+                                  available on your system.
+  -P, --pool [prefork|eventlet|gevent|solo|processes|threads]
+                                  Pool implementation.
+  -E, --task-events, --events     Send task-related events that can be
+                                  captured by monitors like celery events,
+                                  celerymon, and others.
+  --time-limit FLOAT              Enables a hard time limit (in seconds
+                                  int/float) for tasks.
+  --soft-time-limit FLOAT         Enables a soft time limit (in seconds
+                                  int/float) for tasks.
+  --max-tasks-per-child INTEGER   Maximum number of tasks a pool worker can
+                                  execute before it's terminated and replaced
+                                  by a new worker.
+  --max-memory-per-child INTEGER  Maximum amount of resident memory, in KiB,
+                                  that may be consumed by a child process
+                                  before it will be replaced by a new one.  If
+                                  a single task causes a child process to
+                                  exceed this limit, the task will be
+                                  completed and the child process will be
+                                  replaced afterwards. Default: no limit.
+
+Queue Options:
+  --purge, --discard
+  -Q, --queues COMMA SEPARATED LIST
+  -X, --exclude-queues COMMA SEPARATED LIST
+  -I, --include COMMA SEPARATED LIST
+
+Features:
+  --without-gossip
+  --without-mingle
+  --without-heartbeat
+  --heartbeat-interval INTEGER
+  --autoscale <MIN WORKERS>, <MAX WORKERS>
+
+Embedded Beat Options:
+  -B, --beat
+  -s, --schedule-filename, --schedule TEXT
+  --scheduler TEXT
+
+Daemonization Options:
+  -f, --logfile TEXT
+  --pidfile TEXT
+  --uid TEXT
+  --uid TEXT
+  --gid TEXT
+  --umask TEXT
+  --executable TEXT
+
+Options:
+  --help  Show this message and exit.
 ```
