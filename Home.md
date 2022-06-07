@@ -1,8 +1,5 @@
 # Duffy
 
-Duffy is the middle layer running ci.centos.org that manages the provisioning, maintenance and teardown / rebuild of the Nodes (physical hardware for now, VMs coming soon) that are used to run the tests in the CI Cluster.
+Duffy is the middle layer running `ci.centos.org`. It provides nodes (physical hardware or virtual machines in certain configurations) to run tests in the CI cluster.
 
-## Information
-
-Community Platform Engineering team (of Red Hat) is working on revamping this project and thus, have cleaned this repository by marking other branches stale and creating new branches for development. In order to see the current deployed version of Duffy in [CentOS CI](https://github.com/centosci## ) Infra, please check [`stale/master`](https://github.com/CentOS/duffy/tree/stale/master) branch.
-
+These pages document the new version 3 of Duffy which is a complete reimplementation.
