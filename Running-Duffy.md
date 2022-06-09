@@ -2,15 +2,15 @@
 
 Duffy consists of a bunch of related services. Together, they manage the lifecycle of differently configured nodes, making them available for use in CI tests. 
 
-## The Web API Service
+## The Web API
 
 This service offers a self-documenting CRUD/REST API and is the outward-facing element of a Duffy deployment. Users (*tenants*) can create *sessions* of nodes, specifying how many of what configuration they want to use for a limited time in their tests. The service then attempts to allocate matching nodes out of *pools* of alike nodes, reserves them for a tenant and installs their configured SSH key to enable access. After a tenant is done using these nodes, they retire the session and the service marks the nodes to be deprovisioned and possibly reused.
 
-## The Legacy Metaclient API Service
+## The Legacy Metaclient
 
 This optional service acts as an intermediary between legacy API clients and the current web API. It accepts requests in the legacy format, transforms them for the new API, forwards them and does the same in reverse for the responses.
 
-## The Task Worker service
+## The Task Worker
 
 This service performs background tasks: maintain levels of node pools by provisioning new nodes if they’re understrength, deprovision nodes after use, expire sessions past their lifetime.
 
