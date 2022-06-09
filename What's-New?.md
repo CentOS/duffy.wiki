@@ -4,7 +4,7 @@ This page documents key points in which the current version of Duffy (version 3.
 
 ## Node Properties vs. Pools
 
-Legacy Duffy distinguished nodes by the version of the installed operating system (“CentOS Linux” was assumed), their hardware architecture and their “flavor” (which indicated size of a node in terms of RAM and storage). Current Duffy is agnostic about these details, instead nodes are grouped into “pools” which share such properties, but only as a convention between the operator configuring them and tenants who use the service.
+Legacy Duffy distinguished nodes by the version of the installed operating system (“CentOS” was assumed), their hardware architecture and their “flavor” (which indicated size of a node in terms of RAM and storage). Current Duffy is agnostic about these details, instead nodes are grouped into “pools” which share such properties, but only as a convention between the operator configuring them and tenants who use the service.
 
 ## Provisioning
 
