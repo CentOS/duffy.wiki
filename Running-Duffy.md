@@ -51,7 +51,7 @@ For example, install the web API service and Celery task workers so they can ope
 $ pip --user install 'duffy[app,tasks,postgresql]'
 ```
 
-Users of Duffy can only install the CLI client like this:
+Users of Duffy can install only the CLI client like this:
 
 ```
 $ pip --user install 'duffy[client]'
