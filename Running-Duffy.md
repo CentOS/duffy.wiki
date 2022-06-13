@@ -98,4 +98,5 @@ metaclient:
     pool: "virtual-centos{{ ver | replace('-', '') }}-{{ arch }}-{{ flavor | default('medium') }}"
   - arch: "x86_64"
     pool: "physical-centos{{ ver | replace('-', '') }}-{{ arch }}"
+...
 ```
