@@ -57,11 +57,45 @@ Users of Duffy can install only the CLI client like this:
 $ pip --user install 'duffy[client]'
 ```
 
-## Using poetry
+## Using `poetry`
 
 Duffy can be installed from source (e.g. a checkout of the GIT repository) using `poetry`. If you want to develop Duffy, you can install Duffy and all its dependencies into a Python virtual environment in the directory `venv` like this:
 
 ```
 $ source venv/bin/activate
 $ poetry install -E all
+```
+
+## Running the Legacy API Metaclient
+
+### Authentication
+
+The Legacy API used a proprietary way to authenticate tenants: a tenant's API key is submitted as a query variable in the HTTP request, the key both identifies the tenant and acts as the secret for authentication. The current version of Duffy uses basic HTTP authentication headers, separating identity from the secret proving it. In order for the metaclient to work, operators have to map API keys of users of the legacy API to their tenant names, e.g.:
+
+```
+...
+metaclient:
+  usermap:
+    "3d3b0f96-0739-455c-8752-cf5d4fbcdc3d": "tenant-name"
+...
+```
+
+Because this contains API keys in clear text, the file containing this mapping should only be readable to the user running the legacy metaclient service.
+
+### Mapping properties to pools
+
+The legacy API selected nodes to hand out to tenants by the specified OS version (`ver`), hardware architecture (`arch`) and `flavor` (which encoded the "size" of a machine in terms of storage and memory). The new API only knows *pools* and playbooks which provision a machine into a pool, i.e. the former must be mapped to the latter like this: 
+
+```
+...
+metaclient:
+  poolmap:
+  # Valid selection keys: ver, arch, flavor
+  # Values can be simple strings or regexes (surrounded by "^...$")
+  # and must map to a pool which can use Jinja macros.
+  # First match wins.
+  - arch: "^(aarch64|ppc64|ppc64le)$"
+    pool: "virtual-centos{{ ver | replace('-', '') }}-{{ arch }}-{{ flavor | default('medium') }}"
+  - arch: "x86_64"
+    pool: "physical-centos{{ ver | replace('-', '') }}-{{ arch }}"
 ```
