@@ -43,10 +43,18 @@ These extras are defined in [`pyproject.toml`](https://github.com/CentOS/duffy/b
 
 ## PyPi
 
-Duffy is available in the [Python Package Index](https://pypi.org) and can be installed using `pip`. For example, install the web API service and Celery task workers so they can operate with a PostgreSQL database like this:
+Duffy is available in the [Python Package Index](https://pypi.org) and can be installed using `pip`.
+
+For example, install the web API service and Celery task workers so they can operate with a PostgreSQL database like this:
 
 ```
 $ pip --user install 'duffy[app,tasks,postgresql]'
+```
+
+Users of Duffy can only install the CLI client like this:
+
+```
+$ pip --user install 'duffy[client]'
 ```
 
 ## Using poetry
