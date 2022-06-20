@@ -19,7 +19,7 @@ The `DuffyClient` class encapsulates common client operations on the Duffy API. 
 
 The remotely executed methods return validated `pydantic` model objects which expose the validated contents as object properties. They contain additional methods to convert results to plain `dict` objects or JSON strings.
 
-## Listing Available Pools
+## List Available Pools
 
 Listing pools returns information about the names of pools and their configured fill levels (i.e. how many should be kept in a `ready` state to be handed out).
 
@@ -41,7 +41,7 @@ Additional dynamic information can be queried about single pools.
 {'action': <APIResultAction.get: 'get'>, 'pool': {'name': 'physical-centos8Stream-x86_64', 'fill_level': 5, 'levels': {'provisioning': 0, 'ready': 0, 'contextualizing': 0, 'deployed': 0, 'deprovisioning': 0}}}
 ```
 
-## Requesting Nodes
+## Request Nodes
 
 Nodes of different kinds can be requested in a session. The argument to `DuffyClient.request_session()` is a list of *node specifications* which are dictionaries specifying the `pool` and the `quantity` of nodes from that pool which are needed.
 
@@ -51,7 +51,7 @@ Nodes of different kinds can be requested in a session. The argument to `DuffyCl
 SessionResult(action=<APIResultAction.post: 'post'>, session=SessionModel(retired_at=None, active=True, created_at=datetime.datetime(2022, 6, 20, 16, 54, 30, 315713, tzinfo=datetime.timezone.utc), id=42, expires_at=datetime.datetime(2022, 6, 20, 22, 54, 30, 515861, tzinfo=datetime.timezone.utc), tenant=TenantModel(retired_at=None, active=True, created_at=datetime.datetime(2022, 3, 8, 9, 52, 48, 863742, tzinfo=datetime.timezone.utc), name='tenant', is_admin=False, ssh_key=SecretStr('**********'), node_quota=None, session_lifetime=None, session_lifetime_max=None, id=1, effective_node_quota=10, effective_session_lifetime=datetime.timedelta(seconds=21600), effective_session_lifetime_max=datetime.timedelta(seconds=43200)), data={'nodes_specs': [{'quantity': 1, 'pool': 'physical-centos8Stream-x86_64'}]}, nodes=[SessionNodeModel(hostname='wombat.tiptoe.de', ipaddr=IPv4Address('10.0.0.2'), comment=None, pool='physical-centos8Stream-x86_64', reusable=True, data={'architecture': 'x86_64', 'nodes_spec': {'quantity': 1, 'pool': 'physical-centos8Stream-x86_64'}}, id=77, state='deployed')]))
 ```
 
-## Retiring a Session
+## Retire a Session
 
 After a session has run its course, retire it. This frees up allocated resources, i.e. lets reusable nodes (e.g. physical machines) be reinstalled or virtual machines be terminated.
 
