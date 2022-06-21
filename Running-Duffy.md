@@ -80,6 +80,8 @@ metaclient:
 ...
 ```
 
+Caution: The order of using the mapping the API key to the tenant name is probably contrary to the intuitive order of these elements. 
+
 Because this contains API keys in clear text, the file containing this mapping should only be readable to the user running the legacy metaclient service.
 
 ### Mapping properties to pools
