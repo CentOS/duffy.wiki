@@ -17,10 +17,10 @@ The Duffy core contains the code to run the CLI program `duffy` and to read and 
 
 <details><summary>Dependencies</summary>
 
-- Python 3.8 or later
-- `PyYAML`: To read YAML configuration files
-- `click`: To define the CLI commands and options/arguments
-- `pydantic`: To specify the configuration file and API structures
+* Python 3.8 or later
+* `PyYAML`: To read YAML configuration files
+* `click`: To define the CLI commands and options/arguments
+* `pydantic`: To specify the configuration file and API structures
 </details>
 
 # API Web App
@@ -64,8 +64,8 @@ This web app sits between legacy API clients and the current API, serving the fo
 
 <details><summary>Dependencies</summary>
 
-- `httpx`: To asynchronously communicate with the current API over HTTP
-- `Jinja2`: To enable Jinja macros and filters in pool mapping configuration
+* `httpx`: To asynchronously communicate with the current API over HTTP
+* `Jinja2`: To enable Jinja macros and filters in pool mapping configuration
 </details>
 
 # Task Workers
@@ -86,4 +86,19 @@ The Celery task workers perform background work that a) potentially takes longer
 * `Jinja2`: To expand templates in configuration
 * `jmespath`: To enable the `json_query` filter in Jinja templates
 * `pottery`: To lock critical sections of backend tasks
+</details>
+
+# Client
+
+The `duffy client` CLI application lets users run commonly used functions of the API from the command line. It can format output as JSON, YAML or “flat“, which lends itself well for processing from shell scripts.
+
+<details><summary>Duffy packages and modules</summary>
+
+* `duffy.client`: The `DuffyClient` class wrapping access to the API
+* `duffy.client.formatters`: Classes implementing different result formatting options 
+</details>
+
+<details><summary>Dependencies</summary>
+
+* `httpx`: To communicate with the Duffy API over HTTP
 </details>
