@@ -1,12 +1,10 @@
-# Duffy Components
-
 Duffy contains several “runnable“ components with differing sets of dependencies, which are encoded as [package extras](Running_Duffy#package-extras) of the `duffy` Python package.
 
-## Core
+# Core
 
 The Duffy core contains the code to run the CLI program `duffy` and to read and validate YAML-encoded configuration files.
 
-The core encompasses these Python packages and modules:
+<details><summary>Duffy packages and modules</summary>
 
 * `duffy.api_models`: Pydantic models specifying API valid requests and responses
 * `duffy.cli`: The `duffy` CLI program
@@ -15,22 +13,28 @@ The core encompasses these Python packages and modules:
 * `duffy.misc`: Custom Pydantic types used in configuration and the API
 * `duffy.util`: Miscellaneous helper code
 * `duffy.version`: Extract the Duffy version from Python package metadata
+</details>
 
-Other than Python 3.8 or later (and its packages and modules), the Duffy core needs these Python packages:
+<details><summary>Dependencies</summary>
 
+- Python 3.8 or later
 - `PyYAML`: To read YAML configuration files
 - `click`: To define the CLI commands and options/arguments
 - `pydantic`: To specify the configuration file and API structures
+</details>
 
-## The Duffy API Web App
+# The Duffy API Web App
 
-The Duffy API app encompasses these packages and modules:
+The main purpose of the Duffy API web app is to manage node sessions. Tenants request what types and numbers of nodes they need in a session, the web app looks up in the database if the request can be served – i.e. if enough nodes of the requested type(s) are available – and if so, allocate the nodes into the session, installs the tenant’s SSH key onto the nodes and return information about the nodes to the tenant so they can use them. When tenants are done using the nodes, they retire the session, and the web app tells the backend task workers to deprovision the nodes.
+
+<details><summary>Duffy packages and modules</summary>
 
 * `duffy.app`: The web app
 * `duffy.database`: The SQLAlchemy database model
 * `duffy.tasks`: The backend tasks called from the web app
+</details>
 
-Other than core dependencies, the Duffy API app needs these Python packages (those only needed via `duffy.tasks` marked with asterisks):
+<details><summary>Dependencies</summary>
 
 * `SQLAlchemy`: To actually talk to the database
 * `alembic`: To migrate database schemas and contents
@@ -43,3 +47,6 @@ Other than core dependencies, the Duffy API app needs these Python packages (tho
 * `Jinja2` \*: To expand templates in configuration
 * `jmespath` \*: To enable JSON queries in Ansible playbooks
 * `pottery` \*: To lock critical sections of backend tasks
+
+\*: This dependency is pulled in by importing `duffy.tasks` which is needed to communicate with backend task workers.
+</details>
