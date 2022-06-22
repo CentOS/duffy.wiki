@@ -23,7 +23,7 @@ The Duffy core contains the code to run the CLI program `duffy` and to read and 
 - `pydantic`: To specify the configuration file and API structures
 </details>
 
-# The Duffy API Web App
+# API Web App
 
 The main purpose of the Duffy API web app is to manage node sessions. Tenants request what types and numbers of nodes they need in a session, the web app looks up in the database if the request can be served – i.e. if enough nodes of the requested type(s) are available – and if so, allocate the nodes into the session, installs the tenant’s SSH key onto the nodes and return information about the nodes to the tenant so they can use them. When tenants are done using the nodes, they retire the session, and the web app tells the backend task workers to deprovision the nodes.
 
@@ -49,4 +49,19 @@ The main purpose of the Duffy API web app is to manage node sessions. Tenants re
 * `pottery` \*: To lock critical sections of backend tasks
 
 \*: This dependency is pulled in by importing `duffy.tasks` which is needed to communicate with backend task workers.
+</details>
+
+# Legacy API Metaclient Web App
+
+This web app sits between legacy API clients and the current API, serving the former and acting as a client to the latter. Its purpose is to translate back and forth between the legacy and current protocols.
+
+<details><summary>Duffy packages and modules</summary>
+
+* `duffy.legacy`: Pydantic models specifying API valid requests and responses
+</details>
+
+<details><summary>Dependencies</summary>
+
+- `httpx`: To asynchronously communicate with the current API over HTTP
+- `Jinja2`: To enable Jinja macros and filters in pool mapping configuration
 </details>
