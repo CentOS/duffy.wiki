@@ -31,6 +31,8 @@ The main purpose of the Duffy API web app is to manage node sessions. Tenants re
 
 * `duffy.app`: The web app
 * `duffy.database`: The SQLAlchemy database model
+* `duffy.nodes.context`: To (de)contextualize nodes, i.e. install tenants’ SSH keys onto them and remove them again
+* `duffy.nodes.pools`: To provide information about configured node pools
 * `duffy.tasks`: The backend tasks called from the web app
 </details>
 
@@ -45,7 +47,7 @@ The main purpose of the Duffy API web app is to manage node sessions. Tenants re
 * `aiodns` \*: To asynchronously look up host names from DNS
 * `ansible-runner` \*: To run Ansible playbooks
 * `Jinja2` \*: To expand templates in configuration
-* `jmespath` \*: To enable JSON queries in Ansible playbooks
+* `jmespath` \*: To enable the `json_query` filter in Jinja templates
 * `pottery` \*: To lock critical sections of backend tasks
 
 \*: This dependency is pulled in by importing `duffy.tasks` which is needed to communicate with backend task workers.
@@ -64,4 +66,24 @@ This web app sits between legacy API clients and the current API, serving the fo
 
 - `httpx`: To asynchronously communicate with the current API over HTTP
 - `Jinja2`: To enable Jinja macros and filters in pool mapping configuration
+</details>
+
+# Task Workers
+
+The Celery task workers perform background work that a) potentially takes longer (like provisioning and deprovisioning nodes) and/or b) needs to be done on a regular basis (like expiring sessions past their configured lifetime).
+
+<details><summary>Duffy packages and modules</summary>
+
+* `duffy.tasks`: The backend tasks called from the web app
+* `duffy.nodes.pools`, `duffy.nodes.mechanisms`: To maintain configured fill levels of nodes pools by provisioning new nodes into them when already provisioned ones are put into use 
+</details>
+
+<details><summary>Dependencies</summary>
+
+* `celery`: To define remotely callable tasks
+* `aiodns`: To asynchronously look up host names from DNS
+* `ansible-runner`: To run Ansible playbooks
+* `Jinja2`: To expand templates in configuration
+* `jmespath`: To enable the `json_query` filter in Jinja templates
+* `pottery`: To lock critical sections of backend tasks
 </details>
