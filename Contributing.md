@@ -39,9 +39,13 @@ There are a lot of ways with which one can contribute to this project.
    git checkout -b <some-branch-name>
    ```
 6. Open up the project in an IDE or a code-editor to start adding your contributions.
+6. Copy the example configuration and adapt (i.e. at least point the `database.sqlalchemy` URLs to a permanent file).
+   ```
+   cp etc/duffy-example-config.yaml etc/duffy-test-config.yaml
+   ```
 7. Test your changes by running the server using 
    ```
-   duffy -p 8000 -4 -l trace
+   duffy --config etc/duffy-test-config.yaml --loglevel trace serve --port 8000
    ```
    1. Please choose a port number that you have the permissions for and is not already in use.
    2. Please make use of the variety of log levels in order to better facilitate the debugging process
@@ -55,9 +59,9 @@ There are a lot of ways with which one can contribute to this project.
    ```
    pytest
    ```
-10. Please commit with a precise commit message and signature.
+10. Please commit with a descriptive commit message and signature.
     ```
-    git commit -sm "<some-commit-message-which-actually-makes-sense>"
+    git commit -s
     ```
 11. Push your local commits to the remote branch of your fork.
     ```
