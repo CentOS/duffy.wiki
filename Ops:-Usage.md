@@ -1,7 +1,7 @@
 # CLI usage overview
 
-```
-$ duffy --help
+```command
+duffy --help
 ```
 
 The rewritten version of Duffy provides a lot of functionality conveniently accessible from one command line application:
@@ -9,36 +9,41 @@ The rewritten version of Duffy provides a lot of functionality conveniently acce
 1. [Serve the primary web application](#the-serve-command)
 1. [Serve the legacy web application](#the-serve-legacy-command)
 1. [Run Celery workers to process backend tasks](#the-worker-command)
+1. [Administrate tenants](#the-admin-command)
 1. [Configuration](#the-config-command)
 1. [Set up the database initially](#the-setup-db-command)
 1. [Migrate the database schema](#the-migration-command)
-1. [Python debugging shell](#the-shell-command)
+1. [Query the API from the command line](#the-client-command)
+1. [Python debugging shell](#the-dev-shell-command)
 
 ```
 Usage: duffy [OPTIONS] COMMAND [ARGS]...
 
 Options:
-  -c, --config FILE  Read option defaults from the specified YAML file.
-                     [default: /etc/duffy.yaml]
-  --version          Show the version and exit.
-  --help             Show this message and exit.
+  -l, --loglevel [critical|error|warning|info|debug|trace]
+                                  Set the log level.
+  -c, --config FILE_OR_DIR        Read configuration from the specified YAML
+                                  files or directories instead of the default
+                                  paths (/etc/duffy, /home/nils/.config/duffy)
+  --version                       Show the version and exit.
+  --help                          Show this message and exit.
 
 Commands:
+  admin         Administrate Duffy tenants.
+  client        Command line client for the Duffy API.
   config        Check and dump configuration.
+  dev-shell     Run an interactive shell.
   migration     Handle database migrations.
   serve         Run the Duffy web application server.
   serve-legacy  Serve the Duffy Metaclient for Legacy Support app.
   setup-db      Create tables from the database model.
-  shell         Run an interactive shell.
   worker        Start a Celery worker to process backend tasks.
 ```
 
-The following sections describe the individual sub-commands of `duffy`.
-
 ## The `serve` command
 
-```
-$ duffy serve --help
+```command
+duffy serve --help
 ```
 
 The primary web server is the main interface with which clients can connect to Duffy and perform tasks like create a session, request baremetal or virtual nodes etc. The server can be started up using the aforementioned command by providing parameters like host address, port number, log level etc. These variables can either be passed as options appended to a command or be listed under the `app` section of the YAML-based configuration file. 
@@ -54,18 +59,16 @@ Usage: duffy serve [OPTIONS]
   Cluster.
 
 Options:
-  --reload / --no-reload          Automatically reload if the code is changed.
-  -H, --host TEXT                 Set the host address to listen on.
-  -p, --port INTEGER RANGE        Set the port value.  [1<=x<=65535]
-  -l, --loglevel [critical|error|warning|info|debug|trace]
-                                  Set the log level.
-  --help                          Show this message and exit.
+  --reload / --no-reload    Automatically reload if the code is changed.
+  -H, --host TEXT           Set the host address to listen on.
+  -p, --port INTEGER RANGE  Set the port value.  [1<=x<=65535]
+  --help                    Show this message and exit.
 ```
 
 ## The `serve-legacy` command
 
-```
-$ duffy serve-legacy --help
+```command
+duffy serve-legacy --help
 ```
 
 The legacy web server acts as an intermediate between users of the old Duffy API and the more feature-rich current version. Clients can can use the legacy protocol to connect to the endpoints they're used to. to do the same tasks that they could in the primary interface with minimal changes to the workflow. As like the primary interface, this command can be customized with the use of appended options or as variables under the `metaclient` section of the YAML-based configuration file.
@@ -85,104 +88,17 @@ Usage: duffy serve-legacy [OPTIONS]
   endpoint, until the support for the older endpoints is deprecated.
 
 Options:
-  --reload / --no-reload          Automatically reload if the code is changed.
-  -H, --host TEXT                 Set the host address to listen on.
-  -p, --port INTEGER RANGE        Set the port value.  [1<=x<=65535]
-  -D, --dest TEXT                 Set the destination address of Duffy
-                                  deployment.
-  -l, --loglevel [critical|error|warning|info|debug|trace]
-                                  Set the log level.
-  --help                          Show this message and exit.
-```
-
-## The `config` command
-
-To understand how the config command makes use of a YAML-based configuration, please refer to [the configuration documentation](https://github.com/CentOS/duffy/wiki/Configuration).
-
-```
-$ duffy config --help
-```
-
-Duffy allows spreading configuration over multiple configuration files and/or directories. This command lets you inspect and validate the resulting configuration structure.
-
-```
-Usage: duffy config [OPTIONS] COMMAND [ARGS]...
-
-  Check and dump configuration.
-
-Options:
-  --help  Show this message and exit.
-
-Commands:
-  check  Validate configuration structure.
-  dump   Dump merged configuration.
-```
-
-## The `migration` command
-
-```
-$ duffy migration --help
-```
-
-This command encapsulates migrating between different versions of the Duffy database schema: creating of migration scripts/skeletons and applying them to upgrade/downgrade the database schema and contents.
-
-```
-Usage: duffy migration [OPTIONS] COMMAND [ARGS]...
-
-  Handle database migrations.
-
-Options:
-  --help  Show this message and exit.
-
-Commands:
-  create      Create a new migration.
-  db-version
-  downgrade
-  upgrade
-```
-
-
-## The `setup-db` command
-
-```
-$ duffy setup-db --help
-```
-
-This command sets up the Duffy database schema, tables etc., in the configured database. For development and testing, it can optionally fill the database with example tenants and node objects. The example tenants use fixed (deterministic) API keys, so don't use them in production!
-
-```
-Usage: duffy setup-db [OPTIONS]
-
-  Create tables from the database model.
-
-Options:
-  --test-data / --no-test-data  Initialized database with test data.
-  --help                        Show this message and exit.
-```
-
-## The `shell` command
-
-```
-$ duffy shell --help
-```
-
-The Duffy shell is intended to give operators easy interactive access to the Python objects and logic driving Duffy. The scope of the shell contains the objects necessary to inspect and manipulate database model objects, e.g. the SQLAlchemy classes themselves, database sessions and related SQLalchemy functions. When available (e.g. by installing the `interactive` extra of Duffy), it will use the IPython shell which offers a better experience than the native Python shell, with tab-completion and the like.
-
-```
-Usage: duffy shell [OPTIONS]
-
-  Run an interactive shell.
-
-Options:
-  -t, --shell-type [python|ipython]
-                                  Type of interactive shell to use.
-  --help                          Show this message and exit.
+  --reload / --no-reload    Automatically reload if the code is changed.
+  -H, --host TEXT           Set the host address to listen on.
+  -p, --port INTEGER RANGE  Set the port value.  [1<=x<=65535]
+  -D, --dest TEXT           Set the destination address of Duffy deployment.
+  --help                    Show this message and exit.
 ```
 
 ## The `worker` command
 
-```
-$ duffy worker --help
+```command
+duffy worker --help
 ```
 
 This command is a thin wrapper to run Celery task workers with the Duffy configuration applied. Detailed information about the command line arguments can be found in the respective [Celery documentation](https://docs.celeryq.dev/en/stable/userguide/workers.html#starting-the-worker).
@@ -264,4 +180,142 @@ Daemonization Options:
 
 Options:
   --help  Show this message and exit.
+```
+
+## The `admin` command
+
+```command
+duffy admin --help
+```
+
+The `admin` command lets you manage Duffy tenants.
+
+```
+Usage: duffy admin [OPTIONS] COMMAND [ARGS]...
+
+  Administrate Duffy tenants.
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  create-tenant  Create a new tenant.
+  list-tenants   List tenants.
+  retire-tenant  Retire or unretire a tenant.
+  show-tenant    Show a tenant.
+  update-tenant  Update a tenant.
+```
+
+## The `config` command
+
+To understand how the config command makes use of a YAML-based configuration, please refer to [the configuration documentation](https://github.com/CentOS/duffy/wiki/Configuration).
+
+```command
+duffy config --help
+```
+
+Duffy allows spreading configuration over multiple configuration files and/or directories. This command lets you inspect and validate the resulting configuration structure.
+
+```
+Usage: duffy config [OPTIONS] COMMAND [ARGS]...
+
+  Check and dump configuration.
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  check  Validate configuration structure.
+  dump   Dump merged configuration.
+```
+
+## The `migration` command
+
+```command
+duffy migration --help
+```
+
+This command encapsulates migrating between different versions of the Duffy database schema: creating of migration scripts/skeletons and applying them to upgrade/downgrade the database schema and contents.
+
+```
+Usage: duffy migration [OPTIONS] COMMAND [ARGS]...
+
+  Handle database migrations.
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  create      Create a new database schema migration.
+  db-version  Show the current version of the database schema.
+  downgrade   Downgrade the database schema.
+  upgrade     Upgrade the database schema.
+```
+
+## The `setup-db` command
+
+```command
+duffy setup-db --help
+```
+
+This command sets up the Duffy database schema, tables etc., in the configured database. For development and testing, it can optionally fill the database with example tenants and node objects. The example tenants use fixed (deterministic) API keys, so don't use them in production!
+
+```
+Usage: duffy setup-db [OPTIONS]
+
+  Create tables from the database model.
+
+Options:
+  --test-data / --no-test-data  Initialized database with test data.
+  --help                        Show this message and exit.
+```
+
+## The `client` command
+
+```command
+duffy client --help
+```
+
+The `client` command executes commonly used functions on the API from the command line or shell scripts. Results can be formatted as JSON (default), YAML or “flat“ which outputs shell statements to set variables which can be used with `eval`.
+
+```
+Usage: duffy client [OPTIONS] COMMAND [ARGS]...
+
+  Command line client for the Duffy API.
+
+Options:
+  --url TEXT                 The base URL of the Duffy API.
+  --auth-name TEXT           The tenant name to authenticate with the Duffy
+                             API.
+  --auth-key TEXT            The tenant key to authenticate with the Duffy
+                             API.
+  --format [json|yaml|flat]  Format with which to print results.
+  --help                     Show this message and exit.
+
+Commands:
+  list-pools       List configured Duffy node pools.
+  list-sessions    Query active sessions for this tenant on the Duffy API.
+  request-session  Request a session with nodes from the Duffy API.
+  retire-session   Retire an active Duffy session.
+  show-pool        Show information about a Duffy node pool.
+  show-session     Show one session identified by its id on the Duffy API.
+```
+
+## The `dev-shell` command
+
+```command
+duffy dev-shell --help
+```
+
+The Duffy development shell gives users easy interactive access to the Python objects and logic driving Duffy. The scope of the shell contains the objects necessary to inspect and manipulate database model objects, e.g. the SQLAlchemy classes themselves, database sessions and related SQLalchemy functions. When available (e.g. by installing the `interactive` extra of Duffy), it will use the IPython shell which offers a better experience than the native Python shell, with tab-completion and the like.
+
+```
+Usage: duffy dev-shell [OPTIONS]
+
+  Run an interactive shell.
+
+Options:
+  -t, --shell-type [python|ipython]
+                                  Type of interactive shell to use.
+  --help                          Show this message and exit.
 ```
