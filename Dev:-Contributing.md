@@ -30,9 +30,9 @@ There are a lot of ways with which one can contribute to this project.
      ```
      poetry shell
      ```
-4. Install using Poetry
+4. Install Duffy and all its extras using Poetry
    ```
-   poetry install
+   poetry install -E all
    ```
 5. Checkout to a new branch with a clear descriptive name.
    ```
