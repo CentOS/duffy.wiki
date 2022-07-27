@@ -24,6 +24,7 @@ This section has all the configuration settings for the `duffy` metaclient appli
 * `dest` - Set the destination address and port number for the deployed `duffy` application.
 * `usermap` - Set the mapping of UUIDs with legacy `duffy` usernames.
 * `poolmap` - Set the mapping of poolname and hardware configuration (`version` and `arch`).
+* `mangle_hostname` - Optional Jinja template to mangle host names returned from the API. The `hostname` variable will be passed into the template for filtering. For example, to strip off second- and top-level domains: `mangle_hostname: "{{ hostname | replace('.domain.tld', '') }}"`
 </details>
 
 # `tasks` section
